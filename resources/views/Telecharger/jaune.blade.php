@@ -1,0 +1,202 @@
+@extends('layouts.header')
+@section('nav')
+    <div class="p-3 m-3">
+        <div class="row pt-3 image.show">
+            <h1 style="color: #c9d33fea;">DEMANDE DE BOURSE ETUDES EXTERIEURE</h1>
+            {{-- <img src="{{ Storage::url($demande->candidat->PHOTO) }}" alt="" style="width:100%; height:100%"> --}}
+            <p>Demande n°:{{ $demande->matricule }} le :{{ $demande->created_at->format('d-m-Y') }}</p>
+            <p>Nom : {{ $demande->candidat->NOM }}</p>
+            <p> Prénom: {{ $demande->candidat->PRENOM }}</p>
+            
+        </div>
+
+        <div class="row " id="imprimeDoc">
+            <hr>
+            <p>Région d'origne : {{ $demande->candidat->province->PROVINCE }}</p>
+            <hr>
+            <p>Adresse :{{ $demande->candidat->ADRESSE }}</p>
+            <hr>
+            <p>Agé de : {{ $demande->candidat->AGE }} Ans</p>
+            <hr>
+            <p>Née le: {{ $demande->candidat->DATE_NAISSANCE }} à {{ $demande->candidat->LIEU_NAISSANCE }}</p>
+            <hr>
+            <p>Sexe : {{ $demande->candidat->SEXE }} et Nationalité: {{ $demande->candidat->NATIONALITE }}</p>
+            <hr>
+            <p>Situation familiale : {{ $demande->candidat->NATIONALITE }}</p>
+            <hr>
+
+
+            <p>
+                Père : {{ $demande->candidat->bachelier->NOMP ?? 'aucun' }}
+                et Profession du père : {{ $demande->candidat->bachelier->PROFP ?? 'aucun' }}
+            </p>
+            <hr>
+            <p>
+                Mère : {{ $demande->candidat->bachelier->NOMM ?? 'aucun' }}
+                et Profession de la mère : {{ $demande->candidat->bachelier->PROM ?? 'aucun' }}
+            </p>
+            <hr>
+            <p>
+                Tuteur : {{ $demande->candidat->bachelier->NOMT ?? 'aucun' }}
+                de Profession Tuteur : {{ $demande->candidat->bachelier->PROFT ?? 'aucun' }}
+            </p>
+            <hr>
+            <p>
+                Nombre de frères et soeurs : {{ $demande->candidat->bachelier->NBRFS ?? 'aucun' }}
+            </p>
+            <hr>
+            <p>
+                Tel : {{ $demande->candidat->TELC ?? 'aucun' }}
+            </p>
+            <hr>
+            <p>
+                Email : {{ $demande->candidat->EMAIL ?? 'aucun' }}
+            </p>
+            <hr>
+            <p>
+                Téléphone d'urgence : {{ $demande->candidat->TELU ?? 'aucun' }}
+            </p>
+            <hr>
+            <p>
+                Adresse d'urgence : {{ $demande->candidat->ADRU ?? 'aucun' }}
+            </p>
+            <hr>
+
+            <h2>PAYS DEMANDE</h2>
+
+            @if ($demande->bourses->count() > 0)
+                <table class="table table-hover mb-3">
+                    <thead>
+                        <tr>
+                            <th>Bourse n°</th>
+                            <th>pays</th>
+                            <th>specialité</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($demande->bourses as $bourses)
+                            <tr>
+                                <td> {{ $bourses->id }}</td>
+                                <td> {{ $bourses->pays->PAYS }}</td>
+                                <td> {{ $bourses->pivot->SPECIALITE }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p>il n'y a pas de pays et spécialité</p>
+            @endif
+
+            <hr>
+
+            <h2>PIECE JOINT</h2>
+            <div class="row mb-3">
+                <ol class="d-flex flex-wrap gap-4 p-5">
+                    @if (!empty($demande->pieces[0]->DIPLOME))
+                        <li class="rounded-circle">
+                            <div class="image-container border rounded-3 shadow p-3">
+                                <p>DIPLOME BACC</p>
+                            </div>
+                        </li>
+                    @endif
+                    @if (!empty($demande->pieces[0]->RELEVE))
+                        <li class="rounded-circle">
+                            <div class="image-container border rounded-3 shadow p-3">
+                                <p>RELEVE DE NOTE BACC</p>
+                            </div>
+                        </li>
+                    @endif
+                    @if (!empty($demande->pieces[0]->COPIE))
+                        <li class="rounded-circle">
+                            <div class="image-container  border rounded-3 shadow p-3">
+                                <p>COPIE DE NAISSANCE</p>
+                            </div>
+                        </li>
+                    @endif
+                    @if (!empty($demande->pieces[0]->BULLETIN1))
+                        <li class="rounded-circle">
+                            <div class="image-container p-3 border rounded-3 shadow">
+                                <p>Bulletin de note N°1</p>
+                            </div>
+                        </li>
+                    @endif
+                    @if (!empty($demande->pieces[0]->BULLETIN2))
+                        <li class="rounded-circle">
+                            <div class="image-container  border  p-3 rounded-3 shadow ">
+                                <p>Bulletin de note N°2</p>
+                            </div>
+                        </li>
+                    @endif
+                    @if (!empty($demande->pieces[0]->AUTRES))
+                        @foreach (json_decode($demande->pieces[0]->AUTRES) as $image)
+                            <li class="rounded-circle">
+                                <div class="image-container  border  p-3 rounded-3 shadow">
+                                    <p>Autre</p>
+                                </div>
+                            </li>
+                        @endforeach
+                    @endif
+
+                </ol>
+            </div>
+            <hr>
+            <h2>FORMATION SUIVIE</h2>
+            <table class="table table-hover mb-3">
+                <thead>
+                    <tr>
+                        <th>Diplome</th>
+                        <th>Année</th>
+                        <th>Lieu</th>
+                        <th>Mention</th>
+                        <th>Serie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($demande->candidat->formations as $formation)
+                        <tr>
+                            <td>{{ $formation->diplome->DIPLOME }}</td>
+                            <td>{{ $formation->pivot->ANNEE }}</td>
+                            <td>{{ $formation->pivot->LIEU }}</td>
+                            <td>{{ $formation->MENTION }}</td>
+                            @if (empty($formation->serie))
+                                <td>-</td>
+                            @else
+                                <td>{{ $formation->serie->SERIE }}</td>
+                            @endif
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            <hr>
+            <h2>CONNAISSANCES LINGUSTIQUES</h2>
+            <table class="table table-hover mb-3">
+                <thead>
+                    <tr>
+                        <th>Langue</th>
+                        <th>comprendre</th>
+                        <th>Lire</th>
+                        <th>ecrire</th>
+                        <th>parler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if ($demande->candidat->count() > 0)
+                        @foreach ($demande->candidat->langues as $langues)
+                            <tr>
+                                <td>{{ $langues->LANGUE }}</td>
+                                <td>{{ $langues->pivot->COMPRENDRE }}</td>
+                                <td>{{ $langues->pivot->LIRE }}</td>
+                                <td>{{ $langues->pivot->ECRIRE }}</td>
+                                <td>{{ $langues->pivot->PARLER }}</td>
+                            </tr>
+                        @endforeach
+                    @else
+                        <p>il n'y a pas de langue trouver</p>
+                    @endif
+                </tbody>
+            </table>
+            <hr>
+        </div>
+
+    </div>
+@endsection

@@ -1,0 +1,10 @@
+#myChart{
+    width: 100%;
+}
+#myChart2{
+    width: 100%;
+}
+
+.graph{
+    transform:  translateY(30px);
+}

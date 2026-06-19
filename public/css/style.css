@@ -1,0 +1,331 @@
+a {
+    text-decoration: none;
+}
+
+.etape .form-control {
+    border: none;
+    border-bottom: 1px solid #837f7f;
+    background: transparent;
+}
+
+.etape .form-select {
+    border: none;
+    border-bottom: 1px solid #837f7f;
+}
+
+/* .etape label {
+    color: rgb(64, 72, 75);
+}  */
+
+
+.etape-tableau {
+    width: 100%;
+    padding: 0;
+}
+
+
+
+.bourse2 {
+    background: #00394F;
+    color: #fff;
+}
+
+.bourse2:hover {
+    background: #2e93d6;
+    color: #0f0f0f;
+}
+
+
+.bourse2 hr {
+    color: #fff;
+}
+
+.bourse:hover {
+    background: #00394F;
+    color: #fff;
+}
+
+.bourse hr:hover {
+    color: #fff;
+}
+
+.table thead th {
+
+    background: #E1D8F1;
+    color: #673AB7;
+}
+
+
+.btn-secondary2 {
+    background: #00394F;
+    color: #FFF;
+}
+
+.btn-primary2 {
+    background: #17A2B8;
+    color: #FFF;
+}
+
+
+.bg-secondary2 {
+    background: #00394F;
+    color: #FFF;
+}
+
+.bg-primary2 {
+    background: #17A2B8;
+    color: #FFF;
+}
+
+
+
+/* pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+}
+
+.pagination .page-link {
+    color: #007bff;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    margin: 0 2px;
+}
+
+.pagination .page-item.active .page-link {
+    z-index: 1;
+    color: #fff;
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.pagination .page-link:focus,
+.pagination .page-link:hover {
+    z-index: 2;
+    color: #0056b3;
+    text-decoration: none;
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+
+
+
+
+/* image */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 80%;
+    max-height: 80%;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #fff;
+    font-size: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: #bbb;
+    text-decoration: none;
+}
+
+#downloadBtn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#downloadBtn:hover {
+    background-color: #218838;
+}
+
+.modal-image {
+    width: 100%;
+    height: auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 1018px) {
+    .home-content .overview-boxes .box {
+        width: calc(100% / 2 - 15px);
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 1078px) {
+    .home-section .sales-boxes {
+        flex-direction: column;
+    }
+
+    .home-section .sales-boxes .box {
+        width: 100%;
+        margin-bottom: 20PX;
+        overflow-x: scroll;
+    }
+
+    .home-section .sales-boxes .top-sales {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 658px) {
+
+    .home-section nav .sidebar-button .dashbord,
+    nav .profile-details .admin_name,
+    nav .profile-details i {
+        display: none;
+    }
+
+    .home-section nav .profile-details {
+        min-width: 50px;
+        height: 50px;
+    }
+
+    .home-section .sales-boxes .sales-details {
+        width: 590px;
+    }
+
+    .home-content .overview-boxes .box {
+        width: 100%;
+    }
+}
+
+.form-control {
+    background: #698ebddc;
+}
+
+
+/* formulaire */
+
+.formulaire .sous-formulaire{
+    margin-top: 95px;
+}
+
+
+/* 
+@media screen and (max-width: 1142px) {
+    body .formulaire {
+        width: 100%;
+        margin: 0 150px;
+        padding: 30px 10px;
+    }
+
+    body .formulaire form {
+        width: 70vw;
+    }
+
+}
+
+@media screen and (max-width: 988px) {
+    body .formulaire {
+        width: 100%;
+    }
+
+    body  .formulaire .sous-formulaire{
+        margin-top: 130px;
+    }
+    
+
+    body .formulaire form {
+        width: 70vw;
+    }
+
+}
+
+@media screen and (max-width: 930px) {
+    body .formulaire {
+        width: 100%;
+    }
+
+    body  .formulaire .sous-formulaire{
+        margin: 60px ;
+    }
+    
+
+    body .formulaire form {
+        width: 70vw;
+    }
+
+}
+
+
+
+@media screen and (max-width: 912px) {
+    body .formulaire {
+        margin: 5px 30px ;
+
+
+    }
+
+    body .formulaire form {
+        width: 80vw;
+    }
+
+}
+
+
+@media screen and (max-width: 550px) {
+    body .formulaire {
+        margin: 0 10px;
+    }
+
+    body .formulaire form {
+        width: 80vw;
+    }
+
+}
+
+@media screen and (max-width: 490px) {
+    body .formulaire {
+        margin: 0;
+    }
+
+    body .formulaire form {
+        width: 80vw;
+    }
+
+} */
